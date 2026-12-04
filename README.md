@@ -98,4 +98,9 @@ multimodal sensor-guided autonomous tumor surgery without any human intervention
     Machine learning model training and inference (prediction):
         Script-1: mlp_train_and_inference_cross_validation_tumor_exp.py. This script summarizes the entire model training, testing and inference for the tumor resection epxeriments.
         Script-2: mlp_train_and_inference_cross_validation_tumor_histopathology.py. This script summarizes the entire model training, testing and inference for the histopathology pxeriments.
-        Script-3: mlp_inference_main.py. This script provides a solution to show how to perform model inference. 
+        Script-3: mlp_inference_main.py. This script provides a solution to show how to perform model inference.
+    Training logs:
+        The TensorBoard logs of the cross-validation training are packed as mlp_train_logs.zip in each
+        python/exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_* folder. Unzip it in place and run
+        "tensorboard --logdir mlp_train_log_dir" to view them. New training runs write their logs to mlp_train_log_dir/,
+        which is not tracked by git. 

@@ -1,0 +1,2 @@
+# TensorBoard logs written by training (the logs of the paper runs are in mlp_train_logs.zip of each result folder)
+mlp_train_log_dir/
