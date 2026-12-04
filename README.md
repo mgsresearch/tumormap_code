@@ -1,7 +1,7 @@
 
 <h1 align="center">TumorMap: A Laser-based Surgical Platform for 3D Tumor Mapping and Fully-Automated Tumor Resection</h1>
 
-<p align="center"><a href="https://doi.org/10.5281/zenodo.24808213"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24808213-blue" alt="DOI"></a></p>
+<p align="center"><a href="https://doi.org/10.5281/zenodo.24808213"><img src="docs/doi_badge.svg" alt="DOI 10.5281/zenodo.24808213"></a></p>
 
 <center>
 Guangshen Ma, PhD,1,2 †, * Ravi Prakash,1, †, * Beatrice Schleupner,3 Jeffrey Everitt, DVM,4 Arpit Mishra, PhD,1
