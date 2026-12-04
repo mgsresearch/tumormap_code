@@ -61,6 +61,7 @@ multimodal sensor-guided autonomous tumor surgery without any human intervention
 ## Note:  
     The matlab code should be ready for run locally. Add the entire folder in the system path to make sure the repo can be run correctly with the utility functions. All the supporting and utility functions are within this code repository. 
     The python packages can be installed based on each script of the codes (refer to the packages descriptions at the beginning of each script). After that, the python code should be ready to run locally. 
+    On Windows, clone or unzip the repository to a short path (e.g. C:\tumormap): some data files are deep in the folder tree, and Windows limits the full path length to 260 characters.
 
 ## Contents
 - [Module-1: MATLAB (Tumor Mapping)](#prerequisites)
