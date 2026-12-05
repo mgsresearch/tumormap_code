@@ -105,3 +105,17 @@ multimodal sensor-guided autonomous tumor surgery without any human intervention
         python/exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_* folder. Unzip it in place and run
         "tensorboard --logdir mlp_train_log_dir" to view them. New training runs write their logs to mlp_train_log_dir/,
         which is not tracked by git. 
+
+## Citation
+
+If you use this code, please cite the paper and the code archive:
+
+    Paper (preprint): G. Ma, R. Prakash, et al., "TumorMap: A Laser-based Surgical Platform for 3D Tumor Mapping and
+        Fully-Automated Tumor Resection", arXiv:2511.05723, 2025. https://arxiv.org/abs/2511.05723
+    Code: TumorMap code, Zenodo, https://doi.org/10.5281/zenodo.24808213 (all versions; opens the latest).
+
+## License
+
+    The code is released under the MIT License (see LICENSE).
+    Third-party code keeps its own license: npy-matlab (matlab/utility/npy-matlab, BSD 2-Clause) and
+    TriangleRayIntersection (matlab/utility/TriangleRayIntersection, BSD).

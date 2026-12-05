@@ -1,0 +1,25 @@
+{
+  "title": "TumorMap: A Laser-based Surgical Platform for 3D Tumor Mapping and Fully-Automated Tumor Resection (code)",
+  "upload_type": "software",
+  "description": "<p>Code for the paper \"TumorMap: A Laser-based Surgical Platform for 3D Tumor Mapping and Fully-Automated Tumor Resection\" (arXiv: https://arxiv.org/abs/2511.05723).</p><p>MATLAB (Tumor Mapping): system calibration, kinematics and laser trajectory planning, 3D tumor geometry, ex vivo tissue experiments and mouse tumor experiments (OS and STS), with example datasets. Python (Robot Planning and Main Experiment Workflow): robot planning, experiment workflow, and MLP model training, cross-validation and inference, with the trained models, datasets and results.</p><p>See the README for the module and script descriptions. Released under the MIT License; bundled third-party code keeps its own BSD license (npy-matlab, TriangleRayIntersection).</p>",
+  "license": "mit",
+  "creators": [
+    {"name": "Ma, Guangshen", "affiliation": "Duke University; University of Michigan"},
+    {"name": "Prakash, Ravi", "affiliation": "Duke University"},
+    {"name": "Schleupner, Beatrice", "affiliation": "Duke University"},
+    {"name": "Everitt, Jeffrey", "affiliation": "Duke University"},
+    {"name": "Mishra, Arpit", "affiliation": "Duke University"},
+    {"name": "Chen, Junqin", "affiliation": "Duke University"},
+    {"name": "Mann, Brian", "affiliation": "Duke University"},
+    {"name": "Chen, Boyuan", "affiliation": "Duke University"},
+    {"name": "Bridgeman, Leila", "affiliation": "Duke University"},
+    {"name": "Zhong, Pei", "affiliation": "Duke University"},
+    {"name": "Draelos, Mark", "affiliation": "University of Michigan"},
+    {"name": "Eward, William C.", "affiliation": "Duke University"},
+    {"name": "Codd, Patrick J.", "affiliation": "Duke University"}
+  ],
+  "related_identifiers": [
+    {"identifier": "arXiv:2511.05723", "relation": "isSupplementTo", "resource_type": "publication-preprint"}
+  ],
+  "keywords": ["surgical robotics", "tumor mapping", "laser resection", "optical coherence tomography", "laser-induced fluorescence", "deep learning"]
+}
