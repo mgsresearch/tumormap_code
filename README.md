@@ -105,6 +105,9 @@ multimodal sensor-guided autonomous tumor surgery without any human intervention
         python/exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_* folder. Unzip it in place and run
         "tensorboard --logdir mlp_train_log_dir" to view them. New training runs write their logs to mlp_train_log_dir/,
         which is not tracked by git. 
+    Reproducing the MLP results:
+        Testing uses the provided models (pth_res/) on the CPU. Retraining needs a GPU and saves to pth_retrain/;
+        results match on the original GPU (NVIDIA RTX A2000) and may differ slightly on others.
 
 ## Citation
 
