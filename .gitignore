@@ -1,2 +1,8 @@
 # TensorBoard logs written by training (the logs of the paper runs are in mlp_train_logs.zip of each result folder)
 mlp_train_log_dir/
+
+# models saved by retraining (the released models are in pth_res/)
+pth_retrain/
+
+# TensorBoard logs written by resection training
+data_mlp/

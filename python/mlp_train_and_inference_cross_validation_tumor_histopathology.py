@@ -29,6 +29,17 @@ random.seed(42)
 np.random.seed(42)
 torch.manual_seed(0)
 
+# training and testing settings
+# TRAIN_ALL_GROUPS: True trains every cross-validation group (as for the paper);
+#                   False trains only the first group (quick check).
+# TRAIN_SAVE_DIR:   folder (inside each result folder) where training saves its models.
+#                   It is not pth_res, so retraining does not overwrite the released models.
+# TEST_LOAD_DIR:    folder the tests load the models from: pth_res = released models;
+#                   set TUMORMAP_TEST_LOAD_DIR=pth_retrain to test your retrained models.
+TRAIN_ALL_GROUPS = True
+TRAIN_SAVE_DIR   = os.environ.get("TUMORMAP_TRAIN_SAVE_DIR", "pth_retrain")
+TEST_LOAD_DIR    = os.environ.get("TUMORMAP_TEST_LOAD_DIR", "pth_res")
+
 class mlp_cross_validation_strategy(): 
 
     def __init__(self):
@@ -68,7 +79,8 @@ class mlp_cross_validation_strategy():
         """
 
         # define the path of the results
-        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/pth_res/"
+        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/" + TRAIN_SAVE_DIR + "/"
+        os.makedirs(self.path_save_model, exist_ok=True)
         self.path_save_acc          = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/acc_res/"
         self.path_save_loss         = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/loss_res/"
         self.path_dataset           = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/dataset/"
@@ -96,7 +108,7 @@ class mlp_cross_validation_strategy():
    
         for idx_group, list_group_tmp in enumerate( list_of_group_idx ): 
 
-            if idx_group > 0:
+            if not TRAIN_ALL_GROUPS and idx_group > 0:
                 break
 
             # define the group index
@@ -164,8 +176,8 @@ class mlp_cross_validation_strategy():
             train_acc_list, train_loss_list, val_acc_list, val_loss_list = self._tumormap_agent.train_model(model, train_dataloader, val_dataloader, criterion, optimizer, scheduler,early_stopper)
 
             # save the model
-            # torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
-            # print("Model saved successfully")
+            torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
+            print("Model saved successfully")
 
             # # save the acc and loss
             # np.save( self.path_save_acc + self.model_name + "_" + self.log_instance + "_train_acc.npy", train_acc_list )
@@ -190,7 +202,8 @@ class mlp_cross_validation_strategy():
         """
 
         # define the path of the results
-        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/pth_res/"
+        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/" + TRAIN_SAVE_DIR + "/"
+        os.makedirs(self.path_save_model, exist_ok=True)
         self.path_save_acc          = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/acc_res/"
         self.path_save_loss         = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/loss_res/"
         self.path_dataset           = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/dataset/"
@@ -221,7 +234,7 @@ class mlp_cross_validation_strategy():
    
         for idx_group, list_group_tmp in enumerate( list_of_group_idx ): 
 
-            if idx_group > 0:
+            if not TRAIN_ALL_GROUPS and idx_group > 0:
                 break 
 
             # define the group index
@@ -290,8 +303,8 @@ class mlp_cross_validation_strategy():
             train_acc_list, train_loss_list, val_acc_list, val_loss_list = self._tumormap_agent.train_model(model, train_dataloader, val_dataloader, criterion, optimizer, scheduler,early_stopper)
 
             # save the model
-            # torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
-            # print("Model saved successfully")
+            torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
+            print("Model saved successfully")
 
             # save the acc and loss
             # np.save( self.path_save_acc + self.model_name + "_" + self.log_instance + "_train_acc.npy", train_acc_list )
@@ -314,7 +327,8 @@ class mlp_cross_validation_strategy():
         """ 
 
         # result_mlp_cross_validation_three_to_two_sts
-        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/pth_res/"
+        self.path_save_model        = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/" + TRAIN_SAVE_DIR + "/"
+        os.makedirs(self.path_save_model, exist_ok=True)
         self.path_save_acc          = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/acc_res/"
         self.path_save_loss         = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/loss_res/"
         self.path_dataset           = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/dataset/"
@@ -357,7 +371,7 @@ class mlp_cross_validation_strategy():
    
         for idx_group, list_group_tmp in enumerate( list_of_group_idx ): 
 
-            if idx_group > 0:
+            if not TRAIN_ALL_GROUPS and idx_group > 0:
                 break 
 
             # list_group_tmp == training one 
@@ -439,8 +453,8 @@ class mlp_cross_validation_strategy():
             train_acc_list, train_loss_list, val_acc_list, val_loss_list = self._tumormap_agent.train_model(model, train_dataloader, val_dataloader, criterion, optimizer, scheduler,early_stopper)
 
             # save the model
-            # torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
-            # print("Model saved successfully")
+            torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
+            print("Model saved successfully")
 
             # save the acc and loss
             # np.save( self.path_save_acc + self.model_name + "_" + self.log_instance + "_train_acc.npy", train_acc_list )
@@ -574,7 +588,7 @@ class test_internal():
         para_inference_input                   = {}
         para_inference_input["model_name"]     = "tumormap"
         para_inference_input["loss_mode"]      = "NLLLoss"
-        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/pth_res/"
+        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_two_to_one_os/" + TEST_LOAD_DIR + "/"
         para_inference_input["log_instance"]   = "group_idx_" + str( idx_group )
         para_inference_input["device_infer"]   = 'cpu'
         self._unit_mlp_infer_class.init_build_mlp_inference_model( para_inference_input = para_inference_input )
@@ -605,7 +619,7 @@ class test_internal():
         para_inference_input                   = {}
         para_inference_input["model_name"]     = "tumormap"
         para_inference_input["loss_mode"]      = "NLLLoss"
-        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/pth_res/"
+        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_four_to_one_sts/" + TEST_LOAD_DIR + "/"
         para_inference_input["log_instance"]   = "group_idx_" + str( idx_group )
         para_inference_input["device_infer"]   = 'cpu'
         self._unit_mlp_infer_class.init_build_mlp_inference_model( para_inference_input = para_inference_input )
@@ -637,7 +651,7 @@ class test_internal():
         para_inference_input                   = {}
         para_inference_input["model_name"]     = "tumormap"
         para_inference_input["loss_mode"]      = "NLLLoss"
-        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/pth_res/"
+        para_inference_input["model_dict"]     = "./exp_mice_histopathology/mouse_mlp_study/result_mlp_cross_validation_three_to_two_sts/" + TEST_LOAD_DIR + "/"
         para_inference_input["log_instance"]   = "group_idx_" + str( idx_group )
         para_inference_input["device_infer"]   = 'cpu'
         self._unit_mlp_infer_class.init_build_mlp_inference_model( para_inference_input = para_inference_input )

@@ -30,6 +30,17 @@ random.seed(42)
 np.random.seed(42)
 torch.manual_seed(0)
 
+# training and testing settings
+# TRAIN_ALL_GROUPS: True trains every cross-validation group (as for the paper);
+#                   False trains only the first group (quick check).
+# TRAIN_SAVE_DIR:   folder (inside each result folder) where training saves its models.
+#                   It is not pth_res, so retraining does not overwrite the released models.
+# TEST_LOAD_DIR:    folder the tests load the models from: pth_res = released models;
+#                   set TUMORMAP_TEST_LOAD_DIR=pth_retrain to test your retrained models.
+TRAIN_ALL_GROUPS = True
+TRAIN_SAVE_DIR   = os.environ.get("TUMORMAP_TRAIN_SAVE_DIR", "pth_retrain")
+TEST_LOAD_DIR    = os.environ.get("TUMORMAP_TEST_LOAD_DIR", "pth_res")
+
 class mlp_tumor_degree_analysis():
 
     def __init__(self):
@@ -46,7 +57,7 @@ class mlp_tumor_degree_analysis():
         para_inference_input                   = {}
         para_inference_input["model_name"]     = "tumormap"
         para_inference_input["loss_mode"]      = "NLLLoss"
-        para_inference_input["model_dict"]     = "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_sts/pth_res/"
+        para_inference_input["model_dict"]     = "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_sts/" + TEST_LOAD_DIR + "/"
         para_inference_input["log_instance"]   = "group_idx_" + str( idx_group )
         para_inference_input["device_infer"]   = 'cpu'
         self._unit_mlp_infer_class.init_build_mlp_inference_model( para_inference_input = para_inference_input )
@@ -89,7 +100,7 @@ class mlp_tumor_degree_analysis():
         para_inference_input                   = {}
         para_inference_input["model_name"]     = "tumormap"
         para_inference_input["loss_mode"]      = "NLLLoss"
-        para_inference_input["model_dict"]     = "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_os/pth_res/"
+        para_inference_input["model_dict"]     = "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_os/" + TEST_LOAD_DIR + "/"
         para_inference_input["log_instance"]   = "group_idx_" + str( idx_group )
         para_inference_input["device_infer"]   = 'cpu'
         self._unit_mlp_infer_class.init_build_mlp_inference_model( para_inference_input = para_inference_input )
@@ -161,7 +172,7 @@ class mlp_tumor_degree_analysis():
         items_main      = range(0, num_of_item)  
         list_comb_main  = np.linspace( 0, num_of_item - 1, num_of_item ) 
         k               = num_of_select
-        traj_of_training, traj_of_testing = utility_class.check_combination_group( items_main = items_main, list_comb_main = list_comb_main, k = k )
+        traj_of_training, traj_of_testing = self.check_combination_group( items_main = items_main, list_comb_main = list_comb_main, k = k )
         
         # path uniquely for the data and models
         path_local_for_mlp = "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_sts"
@@ -169,12 +180,15 @@ class mlp_tumor_degree_analysis():
         # training + validation datasets
         for idx_comb in range(len(traj_of_training) ):
 
-            if idx_comb > 0: 
+            if not TRAIN_ALL_GROUPS and idx_comb > 0:
                 continue
 
-            self.path_save_model        = path_local_for_mlp + "/pth_res/"
-            self.path_save_acc          = path_local_for_mlp + "/acc_res/"
-            self.path_save_loss         = path_local_for_mlp + "/loss_res/"
+            self.path_save_model        = path_local_for_mlp + "/" + TRAIN_SAVE_DIR + "/"
+            os.makedirs(self.path_save_model, exist_ok=True)
+            self.path_save_acc          = self.path_save_model + "acc_res/"
+            os.makedirs(self.path_save_acc, exist_ok=True)
+            self.path_save_loss         = self.path_save_model + "loss_res/"
+            os.makedirs(self.path_save_loss, exist_ok=True)
             self.path_dataset           = path_local_for_mlp + "/dataset/"
             self.model_name             = "tumormap"
             self.log_instance           = "group_idx_" + str( idx_comb )
@@ -317,7 +331,7 @@ class mlp_tumor_degree_analysis():
         items_main      = range(0, num_of_item)  
         list_comb_main  = np.linspace( 0, num_of_item - 1, num_of_item ) 
         k               = num_of_select
-        traj_of_training, _ = utility_class.check_combination_group( items_main = items_main, list_comb_main = list_comb_main, k = k )
+        traj_of_training, _ = self.check_combination_group( items_main = items_main, list_comb_main = list_comb_main, k = k )
         
         # data related path
         path_local_for_mlp =  "./exp_mice_resection/mouse_mlp_study/result_mlp_cross_validation_six_to_two_os/"
@@ -326,13 +340,16 @@ class mlp_tumor_degree_analysis():
         # number of (traj_of_training) = number of (traj_of_testing) thus we use the same loop
         for idx_comb in range(len(traj_of_training) ):
 
-            if idx_comb > 0:
+            if not TRAIN_ALL_GROUPS and idx_comb > 0:
                 break
 
             # prepare for the model testing and setting 
-            self.path_save_model        = path_local_for_mlp + "pth_res/"
-            self.path_save_acc          = path_local_for_mlp + "acc_res/"
-            self.path_save_loss         = path_local_for_mlp + "loss_res/"
+            self.path_save_model        = path_local_for_mlp + TRAIN_SAVE_DIR + "/"
+            os.makedirs(self.path_save_model, exist_ok=True)
+            self.path_save_acc          = self.path_save_model + "acc_res/"
+            os.makedirs(self.path_save_acc, exist_ok=True)
+            self.path_save_loss         = self.path_save_model + "loss_res/"
+            os.makedirs(self.path_save_loss, exist_ok=True)
             self.path_dataset           = path_local_for_mlp + "dataset/"
             self.model_name             = "tumormap"
             self.log_instance           = "group_idx_" + str( idx_comb )
@@ -426,8 +443,8 @@ class mlp_tumor_degree_analysis():
             train_acc_list, train_loss_list, val_acc_list, val_loss_list = self._tumormap_agent.train_model(model, train_dataloader, val_dataloader, criterion, optimizer, scheduler,early_stopper)
 
             # save the model
-            # torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
-            # print("Model saved successfully") 
+            torch.save(model.state_dict(), self.path_save_model + self.model_name + "_" + self.log_instance + ".pth")
+            print("Model saved successfully") 
 
             self._tumormap_agent.writer.close()
 
